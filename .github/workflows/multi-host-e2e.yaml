@@ -13,7 +13,7 @@ jobs:
       max-parallel: 3
       matrix:
         slot: [1, 2, 3]
-    runs-on: actuated-2cpu-2500mb
+    runs-on: actuated-2cpu-3gb
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4

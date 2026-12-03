@@ -1,0 +1,27 @@
+name: Multi-host account E2E
+on:
+  push:
+    branches: [e2e/multi-host-20261203]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capacity:
+    name: capacity-${{ matrix.slot }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        slot: [1, 2, 3]
+    runs-on: actuated-2cpu-2500mb
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify runner and hold capacity
+        run: |
+          set -eux
+          hostname
+          uname -m
+          nproc
+          docker run --rm alpine:3.21 echo multi-host-e2e-ok
+          sleep 75
